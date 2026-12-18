@@ -1,32 +1,54 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
-import {
-  ArrowUpRight,
-  AudioLines,
-  CalendarDays,
-  House,
-  Images,
-  Phone,
-} from "lucide-react";
-import { BookButton } from "./booking";
-import { Brand } from "./brand";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
 import { business } from "@/lib/business";
+import { Brand } from "./brand";
 
-const links = [
-  { id: "home", label: "Home", icon: House },
-  { id: "services", label: "Services", icon: AudioLines },
-  { id: "events", label: "About & Events", icon: Images },
-  { id: "faq", label: "FAQs" },
-  { id: "contact", label: "Contact", icon: Phone },
-];
+const links = ["Home", "Services", "Equipment", "Gallery", "About", "Contact"];
+
+export function QuickLinks({ current }: { current?: string }) {
+  return links.map((label) => {
+    const id = label.toLowerCase();
+    return (
+      <a
+        key={id}
+        href={`#${id}`}
+        aria-current={current === id ? "location" : undefined}
+      >
+        {label}
+      </a>
+    );
+  });
+}
 
 export function Navigation() {
   const [current, setCurrent] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const sections = links.map(({ id }) => document.getElementById(id)!);
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !nav.current?.contains(target) &&
+        !toggle.current?.contains(target)
+      ) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  useEffect(() => {
+    const sections = Array.from(
+      document.querySelectorAll("main section[id], footer[id]"),
+    );
     function update() {
       const atBottom =
         window.scrollY + innerHeight >=
@@ -47,51 +69,49 @@ export function Navigation() {
   }, []);
 
   return (
-    <>
-      <header className={scrolled ? "masthead scrolled" : "masthead"}>
-        <div className="frame flex items-center justify-between">
-          <Brand />
-          <nav aria-label="Primary" className="desktop-nav">
-            {links.map(({ id, label }) => (
-              <a
-                href={`#${id}`}
-                key={id}
-                aria-current={current === id ? "location" : undefined}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-          <BookButton className="btn primary header-book">
-            Book Now <ArrowUpRight size={19} aria-hidden />
-          </BookButton>
-          <a className="call-link" href={`tel:${business.telephone}`}>
-            <Phone size={16} aria-hidden /> Call Us
-          </a>
-        </div>
-      </header>
-      <nav aria-label="Mobile" className="dock">
-        {links.map(
-          ({ id, label, icon: Icon }) =>
-            Icon && (
-              <Fragment key={id}>
-                {id === "events" && (
-                  <BookButton>
-                    <CalendarDays size={21} aria-hidden />
-                    Book Now
-                  </BookButton>
-                )}
-                <a
-                  href={`#${id}`}
-                  aria-current={current === id ? "location" : undefined}
-                >
-                  <Icon size={21} aria-hidden />
-                  {id === "events" ? "Events" : label}
-                </a>
-              </Fragment>
-            ),
-        )}
+    <header
+      className={scrolled || open ? "masthead solid" : "masthead"}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setOpen(false);
+      }}
+    >
+      <Brand />
+      <button
+        ref={toggle}
+        type="button"
+        className="menu-toggle"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="primary-nav"
+        onClick={(event) => {
+          event.currentTarget.focus();
+          setOpen(!open);
+        }}
+      >
+        {open ? <X aria-hidden /> : <Menu aria-hidden />}
+      </button>
+      <nav
+        ref={nav}
+        id="primary-nav"
+        aria-label="Primary"
+        className={open ? "expanded" : ""}
+        onClick={() => setOpen(false)}
+      >
+        <QuickLinks current={current} />
       </nav>
-    </>
+      <a className="btn header-call" href={`tel:${business.telephone}`}>
+        <Phone aria-hidden /> {business.phone}
+      </a>
+    </header>
   );
 }

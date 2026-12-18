@@ -25,6 +25,8 @@ export const services = [
 export const eventTypes = [
   "Birthday",
   "Wedding",
+  "Debut",
+  "Corporate event",
   "Church event",
   "Program",
   "Celebration",

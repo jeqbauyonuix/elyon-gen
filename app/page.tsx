@@ -1,68 +1,85 @@
 import Image from "next/image";
-import {
-  ArrowDown,
-  ArrowUp,
-  ArrowUpRight,
-  CalendarDays,
-  Mail,
-  MessageCircle,
-  Phone,
-  Play,
-  Plus,
-} from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { BookingProvider, BookButton } from "@/components/booking";
-import { Brand } from "@/components/brand";
-import { Navigation } from "@/components/navigation";
+import { Brand, Wordmark } from "@/components/brand";
+import { Navigation, QuickLinks } from "@/components/navigation";
 import { Showcase } from "@/components/showcase";
+import {
+  ExecutionIcon,
+  LightingIcon,
+  SetupIcon,
+  SpeakerIcon,
+  SpotlightIcon,
+  StageIcon,
+  SupportIcon,
+  TeamIcon,
+  WaveformIcon,
+} from "@/components/service-icons";
+import {
+  BookingBackground,
+  EquipmentWave,
+  HeroLeaf,
+} from "@/components/decoration";
 import { business, location } from "@/lib/business";
 
 function Hero() {
   return (
     <section id="home" className="hero" aria-labelledby="headline">
+      <div className="stage" aria-hidden="true">
+        <Image
+          src="/images/stage.webp"
+          alt=""
+          fill
+          unoptimized
+          preload
+          fetchPriority="high"
+        />
+        <Wordmark />
+      </div>
       <div className="frame">
         <h1 id="headline">
-          Bringing light,
-          <br /> sound, and life
-          <br /> <span className="text-leaf">to every event.</span>
+          Lights. Sound.
+          <br />
+          Energy for
+          <br />
+          <em>Every Event.</em>
         </h1>
-        <p className="intro">
-          Lights and sound rentals for weddings, birthdays, church events, and
-          more.
+        <p>
+          Professional lights and sounds rental for weddings, birthdays,
+          corporate events, parties, and special occasions.
         </p>
-        <div className="actions flex flex-wrap gap-3">
-          <a
-            className="btn primary"
-            href={business.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Message Us on Facebook"
-          >
-            <MessageCircle size={21} aria-hidden /> Message Us
-          </a>
-          <a href="#services" className="btn secondary">
-            Our Services <ArrowDown size={18} aria-hidden />
-          </a>
-        </div>
+        <BookButton className="btn">
+          Book Your Event Now <ArrowRight aria-hidden />
+        </BookButton>
       </div>
-      <Showcase />
+      <HeroLeaf />
     </section>
   );
 }
 
-const rentals = [
+const services = [
   {
-    title: "Sound Systems",
-    image: "sound",
-    alt: "Faders and level controls on an audio mixing desk",
+    icon: SpotlightIcon,
+    title: "Lights Rental",
     description:
-      "Keep speeches clear and music easy to hear, from the first welcome to the last dance.",
+      "Professional lighting setups that set the perfect mood for your event.",
   },
   {
-    title: "Event Lighting",
-    image: "lighting",
-    alt: "A row of green and white event lights",
+    icon: SpeakerIcon,
+    title: "Sound System\nRental",
     description:
-      "Light up the stage, bring out the colors of your backdrop, or soften the room for dinner.",
+      "High-quality, powerful, and crystal-clear audio for any venue.",
+  },
+  {
+    icon: StageIcon,
+    title: "Full Event\nSetup",
+    description: "Lighting and sound arranged to suit your venue and program.",
+  },
+  {
+    icon: SupportIcon,
+    title: "On-Site\nTechnical Support",
+    description:
+      "Ask about on-site support for sound and lighting during your event.",
   },
 ];
 
@@ -70,141 +87,157 @@ function Services() {
   return (
     <section
       id="services"
-      className="frame section services"
-      aria-labelledby="services-heading"
+      className="services"
+      aria-labelledby="services-title"
     >
-      <div>
-        <h2 id="services-heading">Our Services</h2>
-        <p className="copy">
-          Rent lights, a sound system, or both. Tell us about your venue and
-          guest count so we can recommend a setup and quote a rental package.
-        </p>
-        <BookButton className="text-link">
-          Get a Quote <ArrowUpRight size={20} aria-hidden />
-        </BookButton>
+      <p className="eyebrow">Our Services</p>
+      <h2 id="services-title">
+        Complete Lights and Sounds Solutions <br />
+        for Any Event
+      </h2>
+      <ul className="features">
+        {services.map(({ icon: Icon, title, description }) => (
+          <li key={title}>
+            <Icon />
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Equipment() {
+  return (
+    <section
+      id="equipment"
+      className="equipment"
+      aria-labelledby="equipment-title"
+    >
+      <div className="gear">
+        <Image
+          src="/images/equipment.webp"
+          alt="Event equipment illustration with speakers, a mixing console, microphones and a green spotlight"
+          fill
+          unoptimized
+        />
+        <EquipmentWave />
       </div>
-      {rentals.map(({ title, image, description, alt }) => (
-        <article key={title}>
-          <div className="service-photo">
+      <div className="frame">
+        <p className="eyebrow">Our Equipment</p>
+        <h2 id="equipment-title">
+          Professional Gear
+          <br />
+          for a Flawless Event
+        </h2>
+        <p>
+          Ask about lights, speakers, microphones, and mixers for your venue,
+          guest count, and program.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+const benefits = [
+  {
+    icon: SetupIcon,
+    title: "Professional\nSetup",
+    description: "Proper, safe, and venue-ready installation.",
+  },
+  {
+    icon: TeamIcon,
+    title: "Reliable\nTeam",
+    description: "Experienced, responsive, and event-focused.",
+  },
+  {
+    icon: WaveformIcon,
+    title: "Clean\nAudio",
+    description: "Clear, balanced, and powerful sound throughout your event.",
+  },
+  {
+    icon: LightingIcon,
+    title: "Striking\nLighting",
+    description: "Dynamic and elegant lighting that elevates the experience.",
+  },
+  {
+    icon: ExecutionIcon,
+    title: "Smooth Event\nExecution",
+    description: "From setup to pack-up, we make it simple and stress-free.",
+  },
+];
+
+function About() {
+  return (
+    <section id="about" className="about" aria-labelledby="about-title">
+      <p className="eyebrow">Why Choose Elyon Gen</p>
+      <h2 id="about-title">The Event Partner You Can Rely On</h2>
+      <ul className="features">
+        {benefits.map(({ icon: Icon, title, description }) => (
+          <li key={title}>
+            <Icon />
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const events = [
+  { image: "weddings", title: "Weddings" },
+  { image: "birthdays", title: "Birthdays" },
+  { image: "debuts", title: "Debuts" },
+  { image: "corporate", title: "Corporate Events" },
+];
+
+function Gallery() {
+  return (
+    <section id="gallery" className="gallery" aria-labelledby="gallery-title">
+      <p className="eyebrow">Our Events</p>
+      <h2 id="gallery-title">Events Brought to Life</h2>
+      <p>Memorable celebrations, powered by the right lights and sounds.</p>
+      <ul className="event-strip" aria-label="Illustrations of event setups">
+        {events.map(({ image, title }) => (
+          <li key={image}>
             <Image
               src={`/images/${image}.webp`}
+              alt=""
               fill
-              sizes="(max-width: 639px) 92vw, (max-width: 959px) 48vw, 32vw"
-              alt={alt}
+              sizes="(max-width: 700px) 60vw, 33vw"
             />
-          </div>
-          <h3>{title}</h3>
-          <p>{description}</p>
-        </article>
-      ))}
-    </section>
-  );
-}
-
-const shots = [
-  { key: "team", alt: "Elyon Gen crew at the venue in Laguna" },
-  { key: "party", alt: "Red year-end party backdrop lit by floor lights" },
-  { key: "desk", alt: "The team at the event sound desk" },
-];
-
-function Events() {
-  return (
-    <section
-      id="events"
-      className="bg-midnight text-soft"
-      aria-labelledby="events-heading"
-    >
-      <div className="frame section events">
-        <div className="event-copy">
-          <h2 id="events-heading">About Elyon Gen</h2>
-          <p className="copy">
-            We’re based in {location}. Our team sets up both lighting and sound,
-            so you have one point of contact for everything from the first
-            speech to the dance floor.
-          </p>
-          <h3>Year-end party in Laguna</h3>
-          <p className="copy">
-            Take a look behind the scenes at Monte Vista Resorts, from the sound
-            desk to the party backdrop.
-          </p>
-          <a
-            href={business.reel}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn secondary"
-          >
-            <Play size={17} aria-hidden /> Watch on Facebook
-          </a>
-        </div>
-        <div className="gallery">
-          {shots.map(({ key, alt }) => (
-            <div key={key} className={key}>
-              <Image
-                src="/images/laguna.jpg"
-                width={1064}
-                height={1944}
-                sizes="(max-width: 639px) 130vw, 1080px"
-                alt={alt}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const questions = [
-  [
-    "How much does a rental cost?",
-    "Send your event date, venue, guest count, and the services you need. Ask for a quote that lists the equipment, rental hours, setup, and any travel fees.",
-  ],
-  [
-    "Can I rent just lights or just sound?",
-    "Yes. Choose event lighting or a sound system on the inquiry form. If you’re unsure, choose “Help me choose” and tell us what’s happening during your event.",
-  ],
-  [
-    "What equipment comes with my package?",
-    "Ask us for an equipment list for your venue. If you need specific microphones, speaker coverage, lighting, or a backdrop, include those requests so we can check availability and pricing.",
-  ],
-  [
-    `Do you cover venues outside ${location}?`,
-    "We’ve worked in Laguna. Send your venue name and city so we can check travel arrangements and any extra costs for your location.",
-  ],
-  [
-    "How do I book a date?",
-    "Select Book Now, fill out the form, then review and send the draft in your email app. Your date is only reserved once you receive confirmation from Elyon Gen.",
-  ],
-];
-
-function Questions() {
-  return (
-    <section
-      className="frame section questions"
-      id="faq"
-      aria-labelledby="faq-heading"
-    >
-      <div>
-        <h2 id="faq-heading">Common questions</h2>
-        <a
-          href={business.messenger}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-link"
-        >
-          <MessageCircle size={19} aria-hidden /> Message Us
-        </a>
-      </div>
-      <div>
-        {questions.map(([question, answer]) => (
-          <details key={question}>
-            <summary>
-              {question}
-              <Plus size={20} aria-hidden />
-            </summary>
-            <p>{answer}</p>
-          </details>
+            <span>{title}</span>
+          </li>
         ))}
+      </ul>
+    </section>
+  );
+}
+
+function Booking() {
+  return (
+    <section className="booking" aria-labelledby="book-title">
+      <BookingBackground />
+      <div className="frame">
+        <h2 id="book-title">
+          Let’s Make Your Event
+          <br />
+          <em>Extraordinary.</em>
+        </h2>
+        <p>
+          Book now or inquire about our lights and sounds rental packages
+          tailored to your event needs.
+        </p>
+        <div className="actions">
+          <BookButton className="btn">
+            Book Now <ArrowRight aria-hidden />
+          </BookButton>
+          <BookButton className="btn outline-btn">
+            Inquire for Packages
+          </BookButton>
+        </div>
       </div>
     </section>
   );
@@ -213,50 +246,59 @@ function Questions() {
 function Footer() {
   const [mailbox, domain] = business.email.split("@");
   return (
-    <footer id="contact" className="bg-midnight text-soft">
-      <div className="frame">
-        <div className="contact">
-          <div>
-            <h2>Planning an event?</h2>
-            <BookButton className="btn primary">
-              <CalendarDays size={19} aria-hidden />
-              Book Now
-            </BookButton>
-          </div>
-          <div>
-            <h3>Contact Us</h3>
-            <a href={`tel:${business.telephone}`}>
-              <Phone size={18} aria-hidden />
-              {business.phone}
-            </a>
-            <a href={`mailto:${business.email}`}>
-              <Mail size={18} aria-hidden />
-              <span>
-                {mailbox}
-                <wbr />@{domain}
-              </span>
-            </a>
-            <a
-              href={business.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
+    <footer id="contact">
+      <Brand />
+      <nav aria-label="Quick links">
+        <h2>Quick Links</h2>
+        <QuickLinks />
+      </nav>
+      <div>
+        <h2>Get in Touch</h2>
+        <address>
+          <a href={`tel:${business.telephone}`}>
+            <Phone aria-hidden />
+            {business.phone}
+          </a>
+          <a href={`mailto:${business.email}`}>
+            <Mail aria-hidden />
+            <span>
+              {mailbox}
+              <wbr />@{domain}
+            </span>
+          </a>
+          <p>
+            <MapPin aria-hidden />
+            {location}, Philippines
+          </p>
+        </address>
+      </div>
+      <div className="social">
+        <h2>Follow Us</h2>
+        <div>
+          <a
+            aria-label="Elyon Gen on Facebook"
+            href={business.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M14 22v-9h3l.5-3.6H14V7c0-1.1.4-1.8 1.9-1.8H18V2a26 26 0 0 0-3-.2c-3.2 0-5.3 1.9-5.3 5.4v2.2H6.5V13h3.2v9Z" />
+            </svg>
+          </a>
+          <a
+            aria-label="Message Elyon Gen on Messenger"
+            href={business.messenger}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="currentColor"
+              fillRule="evenodd"
             >
-              Facebook <ArrowUpRight size={17} aria-hidden />
-            </a>
-            <a
-              href={business.messenger}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Messenger <ArrowUpRight size={17} aria-hidden />
-            </a>
-          </div>
-        </div>
-        <div className="about">
-          <Brand />
-          <p>{location}, Philippines</p>
-          <a className="back-link" href="#home">
-            Back to top <ArrowUp size={17} aria-hidden />
+              <path d="M12 2a10 9.6 0 0 0-7 16.6l.3 3.2 3.2-1.4A10 9.6 0 1 0 12 2Zm-6.5 13 5-6.4 3.4 2.6 4.6-2.6-5 6.4-3.3-2.6Z" />
+            </svg>
           </a>
         </div>
       </div>
@@ -274,8 +316,11 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
-        <Events />
-        <Questions />
+        <Equipment />
+        <About />
+        <Gallery />
+        <Showcase />
+        <Booking />
       </main>
       <Footer />
     </BookingProvider>

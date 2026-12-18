@@ -44,7 +44,7 @@ export function prepareInquiry(data: Inquiry) {
   const body = [
     "Hello Elyon Gen,",
     "",
-    "Could you check availability and send me a quote for this event?",
+    "Could you check availability and send me package options and a quote for this event?",
     "",
     `Event: ${data.event}`,
     `Date: ${data.date}`,
