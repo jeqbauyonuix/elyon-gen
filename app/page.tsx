@@ -3,6 +3,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { BookingProvider, BookButton } from "@/components/booking";
 import { Brand, Wordmark } from "@/components/brand";
 import { Navigation, QuickLinks } from "@/components/navigation";
+import { ScrollReveals } from "@/components/scroll-reveals";
 import { Showcase } from "@/components/showcase";
 import {
   ExecutionIcon,
@@ -38,11 +39,13 @@ function Hero() {
       </div>
       <div className="frame">
         <h1 id="headline">
-          Lights. Sound.
+          <span>Lights. Sound.</span>
           <br />
-          Energy for
+          <span>Energy for</span>
           <br />
-          <em>Every Event.</em>
+          <span>
+            <em>Every Event.</em>
+          </span>
         </h1>
         <p>
           Professional lights and sounds rental for weddings, birthdays,
@@ -90,14 +93,16 @@ function Services() {
       className="services"
       aria-labelledby="services-title"
     >
-      <p className="eyebrow">Our Services</p>
-      <h2 id="services-title">
+      <p className="eyebrow" data-reveal>
+        Our Services
+      </p>
+      <h2 id="services-title" data-reveal>
         Complete Lights and Sounds Solutions <br />
         for Any Event
       </h2>
       <ul className="features">
         {services.map(({ icon: Icon, title, description }) => (
-          <li key={title}>
+          <li key={title} data-reveal>
             <Icon />
             <h3>{title}</h3>
             <p>{description}</p>
@@ -115,7 +120,7 @@ function Equipment() {
       className="equipment"
       aria-labelledby="equipment-title"
     >
-      <div className="gear">
+      <div className="gear" data-reveal>
         <Image
           src="/images/equipment.webp"
           alt="Event equipment illustration with speakers, a mixing console, microphones and a green spotlight"
@@ -125,13 +130,15 @@ function Equipment() {
         <EquipmentWave />
       </div>
       <div className="frame">
-        <p className="eyebrow">Our Equipment</p>
-        <h2 id="equipment-title">
+        <p className="eyebrow" data-reveal>
+          Our Equipment
+        </p>
+        <h2 id="equipment-title" data-reveal>
           Professional Gear
           <br />
           for a Flawless Event
         </h2>
-        <p>
+        <p data-reveal>
           Ask about lights, speakers, microphones, and mixers for your venue,
           guest count, and program.
         </p>
@@ -171,11 +178,15 @@ const benefits = [
 function About() {
   return (
     <section id="about" className="about" aria-labelledby="about-title">
-      <p className="eyebrow">Why Choose Elyon Gen</p>
-      <h2 id="about-title">The Event Partner You Can Rely On</h2>
+      <p className="eyebrow" data-reveal>
+        Why Choose Elyon Gen
+      </p>
+      <h2 id="about-title" data-reveal>
+        The Event Partner You Can Rely On
+      </h2>
       <ul className="features">
         {benefits.map(({ icon: Icon, title, description }) => (
-          <li key={title}>
+          <li key={title} data-reveal>
             <Icon />
             <h3>{title}</h3>
             <p>{description}</p>
@@ -196,17 +207,23 @@ const events = [
 function Gallery() {
   return (
     <section id="gallery" className="gallery" aria-labelledby="gallery-title">
-      <p className="eyebrow">Our Events</p>
-      <h2 id="gallery-title">Events Brought to Life</h2>
-      <p>Memorable celebrations, powered by the right lights and sounds.</p>
+      <p className="eyebrow" data-reveal>
+        Our Events
+      </p>
+      <h2 id="gallery-title" data-reveal>
+        Events Brought to Life
+      </h2>
+      <p data-reveal>
+        Memorable celebrations, powered by the right lights and sounds.
+      </p>
       <ul className="event-strip" aria-label="Illustrations of event setups">
         {events.map(({ image, title }) => (
-          <li key={image}>
+          <li key={image} data-reveal>
             <Image
               src={`/images/${image}.webp`}
               alt=""
               fill
-              sizes="(max-width: 700px) 60vw, 33vw"
+              sizes="(max-width: 700px) 58vw, 32vw"
             />
             <span>{title}</span>
           </li>
@@ -221,16 +238,16 @@ function Booking() {
     <section className="booking" aria-labelledby="book-title">
       <BookingBackground />
       <div className="frame">
-        <h2 id="book-title">
+        <h2 id="book-title" data-reveal>
           Let’s Make Your Event
           <br />
           <em>Extraordinary.</em>
         </h2>
-        <p>
+        <p data-reveal>
           Book now or inquire about our lights and sounds rental packages
           tailored to your event needs.
         </p>
-        <div className="actions">
+        <div className="actions" data-reveal>
           <BookButton className="btn">
             Book Now <ArrowRight aria-hidden />
           </BookButton>
@@ -246,7 +263,7 @@ function Booking() {
 function Footer() {
   const [mailbox, domain] = business.email.split("@");
   return (
-    <footer id="contact">
+    <footer id="contact" data-reveal>
       <Brand />
       <nav aria-label="Quick links">
         <h2>Quick Links</h2>
@@ -323,6 +340,7 @@ export default function Home() {
         <Booking />
       </main>
       <Footer />
+      <ScrollReveals />
     </BookingProvider>
   );
 }

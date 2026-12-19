@@ -18,13 +18,21 @@
   --ink: #07393c;
   --button: #064649;
   --header: max(4rem, 8.6vw);
+  --compact-header: clamp(4.15vw, 5rem, var(--header));
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --micro: 200ms;
+  --standard: 380ms;
+  --reveal: 760ms;
+  --cinematic: 1100ms;
+  --stagger: 90ms;
+  --lift: 24px;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: min(var(--header), 5rem);
+    scroll-padding-top: var(--compact-header);
   }
 
   body {
@@ -43,8 +51,9 @@
   button,
   a {
     transition:
-      color 0.18s,
-      background-color 0.18s;
+      color var(--micro) var(--ease-out),
+      background-color var(--micro) var(--ease-out),
+      transform var(--standard) var(--ease-out);
   }
   :focus-visible {
     outline: 3px solid #36812e;
@@ -130,6 +139,7 @@ footer {
 
 /* Navigation and logo */
 .masthead {
+  --collapse: calc(var(--compact-header) - var(--header));
   position: fixed;
   inset: 0 0 auto;
   z-index: 10;
@@ -139,16 +149,20 @@ footer {
   grid-template-columns: 29.3vw 41.4vw 1fr;
   align-items: center;
   transition:
-    height 0.2s,
-    background-color 0.2s;
+    translate var(--standard) var(--ease-out),
+    background-color var(--standard) var(--ease-out);
 }
 .masthead.solid {
-  height: min(var(--header), 5rem);
+  translate: 0 var(--collapse);
   background: rgb(249 251 250 / 0.98);
+}
+.masthead.solid > * {
+  transform: translateY(calc(var(--collapse) / -2)) scale(var(--scale, 1));
 }
 .masthead > a:first-child {
   justify-self: start;
   margin-top: 0.55vw;
+  transform-origin: left center;
 }
 .wordmark {
   display: flex;
@@ -174,14 +188,24 @@ footer {
   letter-spacing: 0.05em;
   margin-top: 0.27em;
 }
-.masthead.solid .wordmark {
-  font-size: min(2.36vw, 1.65rem);
+@media (width > 700px) {
+  @supports (scale: calc(1px / 1px)) {
+    .masthead.solid > a:first-child {
+      --scale: min(1, 1.65rem / 2.36vw);
+    }
+  }
+  @supports not (scale: calc(1px / 1px)) {
+    .masthead.solid .wordmark {
+      font-size: min(2.36vw, 1.65rem);
+    }
+  }
 }
 .masthead nav {
   display: flex;
   justify-content: space-between;
   font-weight: 550;
   font-size: clamp(0.65625rem, 1.05vw, 0.9375rem);
+  transition: transform var(--standard) var(--ease-out);
 }
 .masthead nav a {
   padding-block: 1vw;
@@ -195,7 +219,7 @@ footer {
       200% 100%;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    transition: background-position 0.22s ease;
+    transition: background-position var(--micro) var(--ease-out);
   }
   .masthead nav a:is(:hover, [aria-current]) {
     background-position: left;
@@ -227,6 +251,9 @@ footer {
   object-fit: cover;
   filter: saturate(0.79);
   object-position: 40% center;
+}
+.stage {
+  overflow: clip;
 }
 .hero .frame {
   z-index: 1;
@@ -279,26 +306,12 @@ h1 {
   line-height: 1.12;
   font-weight: 660;
 }
+h1 span {
+  display: inline-block;
+}
 h1 em {
-  position: relative;
   color: #468d31;
   font-size: 1.04em;
-}
-h1 em::after {
-  content: "";
-  position: absolute;
-  top: -0.23em;
-  right: -0.42em;
-  width: 0.55em;
-  height: 0.55em;
-  background:
-    linear-gradient(93deg, transparent 40%, #61ad41 41% 58%, transparent 59%)
-      top left / 45% 55%,
-    linear-gradient(130deg, transparent 43%, #61ad41 44% 55%, transparent 56%)
-      66% 24% / 48% 53%,
-    linear-gradient(-7deg, transparent 40%, #61ad41 41% 58%, transparent 59%)
-      right bottom / 53% 47%;
-  background-repeat: no-repeat;
 }
 .hero p {
   margin-block: 2.5vw 2.8vw;
@@ -583,10 +596,26 @@ footer::before,
   background: linear-gradient(135deg, #c9e2c7, transparent 78%);
   border-radius: 0 100% 0 0;
 }
+.showcase-quotes {
+  display: grid;
+}
 .showcase figure {
+  grid-area: 1 / 1;
   position: relative;
   z-index: 1;
   max-width: 40.5vw;
+  transition:
+    opacity var(--standard) var(--ease-out) var(--micro),
+    translate var(--standard) var(--ease-out) var(--micro);
+}
+.showcase figure[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0.625rem;
+  transition:
+    opacity var(--micro) linear,
+    translate 0s var(--micro),
+    visibility 0s var(--micro);
 }
 .showcase figure::before {
   content: "“";
@@ -614,16 +643,9 @@ figcaption {
 figcaption a {
   display: inline-block;
 }
-figcaption span {
-  display: block;
-  font-size: max(0.6875rem, 1.08vw);
-  text-transform: uppercase;
-  font-weight: 520;
-  letter-spacing: 0.14em;
-}
 .dots {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   bottom: 4.1vw;
   inset-inline: 0;
   display: flex;
@@ -635,12 +657,13 @@ figcaption span {
   display: grid;
   place-items: center;
 }
-.dots button::before {
+.dots button:not(.showcase-playback)::before {
   content: "";
   width: max(0.625rem, 1.2vw);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #bfd6be;
+  transition: background-color var(--micro) var(--ease-out);
 }
 .dots button[aria-pressed="true"]::before,
 .dots button:hover::before {
@@ -855,6 +878,11 @@ footer svg {
   :root {
     --gutter: max(6vw, env(safe-area-inset-left), env(safe-area-inset-right));
     --header: calc(4.75rem + env(safe-area-inset-top));
+    --compact-header: var(--header);
+    --lift: 16px;
+    --reveal: 640ms;
+    --cinematic: 900ms;
+    --stagger: 80ms;
   }
   body {
     font-size: 1rem;
@@ -872,11 +900,7 @@ footer svg {
     padding: env(safe-area-inset-top) var(--gutter) 0;
     gap: 0.65rem;
   }
-  .masthead.solid {
-    height: var(--header);
-  }
-  .masthead .wordmark,
-  .masthead.solid .wordmark {
+  .masthead .wordmark {
     font-size: clamp(0.95rem, 4.2vw, 1.3rem);
   }
   .menu-toggle {

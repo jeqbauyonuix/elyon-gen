@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { business, location } from "@/lib/business";
 import "./globals.css";
+import "./motion.css";
 
 const montserrat = localFont({
   src: "./fonts/montserrat.woff2",
@@ -77,7 +78,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html
+      lang="en"
+      className={montserrat.variable}
+      data-scroll-behavior="smooth"
+    >
       <body>
         <script
           type="application/ld+json"

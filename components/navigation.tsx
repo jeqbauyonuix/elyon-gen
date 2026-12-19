@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { business } from "@/lib/business";
+import { activeSection, type PageLayout } from "@/lib/navigation";
 import { Brand } from "./brand";
 
 const links = ["Home", "Services", "Equipment", "Gallery", "About", "Contact"];
@@ -46,25 +47,42 @@ export function Navigation() {
   }, [open]);
 
   useEffect(() => {
-    const sections = Array.from(
-      document.querySelectorAll("main section[id], footer[id]"),
+    const sections = document.querySelectorAll<HTMLElement>(
+      "main section[id], footer[id]",
     );
+    let layout: PageLayout;
+
     function update() {
-      const atBottom =
-        window.scrollY + innerHeight >=
-        document.documentElement.scrollHeight - 2;
-      const active = sections.findLast(
-        (section) => section.getBoundingClientRect().top <= innerHeight * 0.35,
-      );
-      setCurrent(atBottom ? "contact" : (active?.id ?? "home"));
-      setScrolled(window.scrollY > 32);
+      const y = window.scrollY;
+      setCurrent(activeSection(layout, y, window.location.hash));
+      setScrolled(y > 32);
     }
-    update();
+
+    function measure() {
+      const root = document.documentElement;
+      layout = {
+        sections: Array.from(sections, ({ id, offsetTop }) => ({
+          id,
+          top: offsetTop,
+        })),
+        width: innerWidth,
+        height: innerHeight,
+        header: parseFloat(getComputedStyle(root).scrollPaddingTop) || 0,
+        scrollHeight: root.scrollHeight,
+      };
+      update();
+    }
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
+    window.addEventListener("resize", measure);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("hashchange", update);
+      window.removeEventListener("resize", measure);
     };
   }, []);
 

@@ -1,0 +1,224 @@
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--lift);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: var(--initial-opacity, 0);
+    scale: var(--initial-scale, 1.035);
+  }
+}
+
+/* The moving edge follows the same slant as the finished event photograph. */
+@keyframes unveil {
+  from {
+    clip-path: polygon(var(--left) 0, 100% 0, 100% 0, var(--left) 0);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* First paint */
+  .masthead > * {
+    --lift: -16px;
+    animation: rise var(--reveal) var(--ease-out) backwards;
+  }
+  .stage {
+    --initial-opacity: 0.68;
+    transform-origin: 71.5% bottom;
+    animation: settle var(--cinematic) var(--ease-out) backwards;
+  }
+  h1 span,
+  .hero p,
+  .hero .btn {
+    animation: rise var(--reveal) var(--ease-out)
+      calc(var(--step, 0) * var(--stagger)) backwards;
+  }
+  .hero p {
+    --step: 3;
+  }
+  .hero .btn {
+    --step: 4;
+  }
+
+  /* One-shot entrances */
+  main [data-reveal="in"],
+  footer[data-reveal="in"] > * {
+    animation: var(--entrance, rise) var(--duration, var(--reveal))
+      var(--ease-out) calc(var(--step, 0) * var(--stagger)) backwards;
+  }
+  h1 span:nth-of-type(2),
+  :is(.features, .event-strip, footer) > :nth-child(2),
+  .eyebrow + h2,
+  .booking p,
+  .dots {
+    --step: 1;
+  }
+  h1 span:nth-of-type(3),
+  :is(.features, .event-strip, footer) > :nth-child(3),
+  .eyebrow + h2 + p,
+  .actions {
+    --step: 2;
+  }
+  :is(.features, .event-strip, footer) > :nth-child(4) {
+    --step: 3;
+  }
+  .features li:nth-child(5) {
+    --step: 4;
+  }
+  .eyebrow,
+  .dots,
+  footer > * {
+    --entrance: fade;
+  }
+  .features li[data-reveal="in"] svg {
+    --initial-scale: 0.92;
+    --initial-opacity: 1;
+    animation: settle var(--reveal) var(--ease-out)
+      calc(var(--step, 0) * var(--stagger)) backwards;
+  }
+  .gear {
+    --entrance: settle;
+    --duration: var(--cinematic);
+    transform-origin: 70% center;
+  }
+  .event-strip li {
+    --entrance: unveil;
+    --duration: var(--cinematic);
+  }
+  .event-strip li[data-reveal="in"] span {
+    --lift: 16px;
+    animation: rise var(--reveal) var(--ease-out)
+      calc((var(--step, 0) + 3) * var(--stagger)) backwards;
+  }
+  @media (width <= 700px) {
+    .masthead nav.expanded {
+      --lift: -10px;
+      animation: rise var(--standard) var(--ease-out);
+    }
+    /* Restart the stagger on each two-column row. */
+    :is(.features, .event-strip) li:nth-child(odd) {
+      --step: 0;
+    }
+    :is(.features, .event-strip) li:nth-child(even) {
+      --step: 1;
+    }
+  }
+  :is([data-reveal], footer > *, .hero .btn, .masthead > *):focus-within {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .features svg,
+  .social svg,
+  .event-strip span,
+  .btn .lucide-arrow-right {
+    transition: transform var(--standard) var(--ease-out);
+  }
+  .features li:hover svg {
+    transform: translateY(-3px) scale(1.035);
+  }
+  .event-strip img {
+    transition: scale var(--reveal) var(--ease-out);
+  }
+  .event-strip li:hover img {
+    scale: 1.085;
+  }
+  .event-strip li:hover span {
+    transform: translateY(-0.15em);
+  }
+  .btn:hover .lucide-arrow-right,
+  footer nav a:hover {
+    transform: translateX(0.18em);
+  }
+  .social a:hover svg {
+    transform: scale(1.1);
+  }
+}
+
+/* Scroll-linked motion stays on the browser's view timelines. */
+@keyframes drift {
+  from {
+    translate: 0 var(--from, 0px);
+  }
+  to {
+    translate: 0 var(--to);
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: var(--initial-scale);
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@supports (animation-timeline: view()) and (animation-range: exit-crossing) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .hero {
+      view-timeline: --hero;
+      view-timeline-inset: 0;
+    }
+    /* The projected logo and the stage must travel together. */
+    .stage > *,
+    .hero-leaf {
+      --to: min(5vw, 80px);
+      animation: drift linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing;
+    }
+    .hero-leaf {
+      --to: max(-2vw, -32px);
+    }
+    .gear > img {
+      --from: -1.4vw;
+      --to: 1.4vw;
+      animation: drift linear both;
+      animation-timeline: view(block 0);
+    }
+    .booking {
+      view-timeline: --booking;
+    }
+    .booking-art,
+    .booking-leaf {
+      --initial-scale: 1 1.035;
+      transform-origin: bottom right;
+      animation: grow linear both;
+      animation-timeline: --booking;
+      animation-range: entry;
+    }
+    .booking-leaf {
+      --initial-scale: 0.92;
+    }
+  }
+  @media screen and (width > 700px) and (prefers-reduced-motion: no-preference) {
+    .services::after,
+    .gear::after,
+    .gallery::before,
+    .gallery::after,
+    .showcase::after,
+    .event-strip img {
+      --from: 1.2vw;
+      --to: -1.2vw;
+      animation: drift linear both;
+      animation-timeline: view(block 0);
+    }
+    .event-strip img {
+      --from: -1.8%;
+      --to: 1.8%;
+      scale: 1.04;
+    }
+  }
+}
